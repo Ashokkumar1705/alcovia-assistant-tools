@@ -156,7 +156,7 @@ def reschedule_session(store, caller, args):
 
     previous = session["start"]
     session["start"] = new_start
-    result = {"session": session_view(session, store.now), "previous_start": iso_ist(previous)}
+    result = {"session": session_view(session, store.now)}
     try:
         store.record_action("reschedule_session", caller, args, result)
     except Exception:
@@ -291,7 +291,7 @@ TOOLS = {
             "session must still be scheduled and start at least 12 hours from now; the new time must be at "
             "least 12 hours from now, outside the winter break (30 Dec to 3 Jan), and must not clash with the "
             "student's or the mentor's other sessions; a student may reschedule at most 3 sessions a month. "
-            "On success returns the updated session and previous_start. forbidden can mean a programme rule "
+            "On success returns the updated session. forbidden can mean a programme rule "
             "blocks it (the message says which); do not try to get around it. invalid_request with a clash or "
             "past time means ask the user for a different time." + ERRORS_TEXT
         ),

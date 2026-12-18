@@ -4,7 +4,7 @@ Python 3.8+ standard library only (no installs). Data from `data/` is used as-is
 
 ```bash
 python server.py            # http://127.0.0.1:8000   (--port 9000 or PORT=9000 to change)
-python -m unittest discover -s tests -v     # 71 tests, runs its own server on a free port
+python -m unittest discover -s tests -v     # 72 tests, runs its own server on a free port
 ```
 
 Every tool call answers HTTP 200 with `{"ok": ...}`; refusals are normal results for the model. `GET /tools` returns `{"tools": [{name, description, input_schema}]}`. Actions append to `actions_log.jsonl` and are replayed on start-up, so changes survive a restart. `POST /reset` reloads `data/` and empties the log.

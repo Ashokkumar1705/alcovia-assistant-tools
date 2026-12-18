@@ -102,7 +102,9 @@ def check_reschedule(store, session, new_start):
         )
     if new_start == session["start"]:
         raise ToolError("invalid_request", "The session is already at that time; nothing to change.")
-    if in_winter_break(new_start):
+    # An appointment ending exactly at midnight does not overlap the break.
+    last_instant = new_start + timedelta(minutes=session["duration_min"]) - timedelta(microseconds=1)
+    if in_winter_break(new_start) or in_winter_break(last_instant):
         raise ToolError(
             "forbidden",
             "No sessions run during the winter break, 30 December to 3 January. Ask the user for another date.",

@@ -19,7 +19,7 @@ class Reschedule(ToolTestCase):
 
     def test_success_is_logged_and_visible_to_later_reads(self):
         data = self.assertOk(move("S005", "2026-12-28T17:30:00+05:30"))
-        self.assertEqual(data["previous_start"], "2026-12-29T16:30:00+05:30")
+        self.assertEqual(set(data), {"session"})
         self.assertEqual(self.session("S005", "ST014", "teen", status="upcoming")["start"], "2026-12-28T17:30:00+05:30")
         # The coach sees the same change.
         self.assertEqual(self.session("S005", "C02", "coach", student_id="ST014")["start"], "2026-12-28T17:30:00+05:30")
@@ -48,6 +48,11 @@ class Reschedule(ToolTestCase):
         start = "2026-12-29T16:30:00+05:30"
         self.assertRefused(move("S005", "2026-12-20T17:00:00+05:30"), "invalid_request", "S005", "P014", "parent", start)
         self.assertRefused(move("S005", "2026-12-21T18:00:00+05:30"), "forbidden", "S005", "P014", "parent", start)
+
+    def test_winter_break_overlap(self):
+        self.assertError(move("S005", "2026-12-29T23:45:00+05:30"), "forbidden")
+        self.assertEqual(log_lines(), [])
+        self.assertOk(move("S005", "2026-12-29T23:15:00+05:30"))
 
     def test_winter_break_is_refused_including_via_utc(self):
         start = "2026-12-29T16:30:00+05:30"
